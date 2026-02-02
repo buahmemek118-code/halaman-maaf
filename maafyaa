@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Maaf Sayang! 😘</title>
+  <meta name="description" content="Pesan maaf manis dengan gambar lucu dan efek sederhana." />
+  <style>
+    :root{
+      --bg:#ffe6f2;
+      --pink:#ff69b4;
+      --pink-strong:#ff1493;
+      --text:#333;
+    }
+    html,body{height:100%}
+    body{
+      font-family:Arial,Helvetica,sans-serif;
+      background-color:var(--bg);
+      color:var(--text);
+      margin:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      text-align:center;
+    }
+    .card{
+      max-width:780px;
+      width:100%;
+      background:rgba(255,255,255,0.6);
+      padding:28px;
+      border-radius:12px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    }
+    h1{
+      color:var(--pink);
+      font-size:2.4rem;
+      margin:0 0 12px;
+      animation:bounce 2s infinite;
+    }
+    @keyframes bounce{
+      0%,20%,50%,80%,100%{transform:translateY(0)}
+      40%{transform:translateY(-18px)}
+      60%{transform:translateY(-8px)}
+    }
+    /* respect reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      h1{animation:none}
+    }
+    p{margin:0 0 16px;font-size:1.05rem}
+    .images{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin:18px 0;
+    }
+    img{
+      max-width:100%;
+      height:auto;
+      border-radius:10px;
+      display:block;
+    }
+    .thumb{
+      width:300px;
+      max-width:45%;
+    }
+    .controls{margin-top:12px}
+    button{
+      background-color:var(--pink);
+      color:#fff;
+      border:0;
+      padding:12px 22px;
+      font-size:1.05rem;
+      cursor:pointer;
+      border-radius:6px;
+    }
+    button:hover{background-color:var(--pink-strong)}
+    #surprise{
+      display:none;
+      margin-top:16px;
+      font-size:1.1rem;
+      color:#ff4500;
+    }
+    /* small screens */
+    @media (max-width:420px){
+      .thumb{width:100%;max-width:100%}
+      h1{font-size:1.6rem}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <h1>Maaf Sayang, Aku Salah! 😢</h1>
+    <p>Kamu lagi marah ya? Aku tahu aku kadang bikin kesel, tapi aku sayang banget sama kamu. Ini hadiah lucu buat kamu:</p>
+
+    <div class="images" aria-hidden="false">
+      <img class="thumb" src="https://i.imgur.com/4M7IbBJ.gif" alt="Kucing lucu meminta maaf" loading="lazy">
+      <img class="thumb" src="https://i.imgur.com/8KQKy.gif" alt="Anjing imut melompat" loading="lazy">
+    </div>
+
+    <p>Klik tombol di bawah buat surprise!</p>
+    <div class="controls">
+      <button type="button" id="surpriseBtn" aria-controls="surprise" aria-expanded="false" onclick="showSurprise()">Klik Aku!</button>
+    </div>
+
+    <div id="surprise" aria-live="polite">
+      <p>Surprise! aku janji deh gak bakal kaya gitu lagi 🥰😘</p>
+      <img src="https://i.imgur.com/1B8Q7.gif" alt="Ilustrasi hati menari" loading="lazy" style="width:260px;max-width:80%;margin-top:8px;">
+    </div>
+
+    <noscript>
+      <p><em>JavaScript dinonaktifkan — scroll ke bawah untuk melihat surprise.</em></p>
+    </noscript>
+  </main>
+
+  <script>
+    function showSurprise(){
+      const el = document.getElementById('surprise');
+      const btn = document.getElementById('surpriseBtn');
+      const isHidden = el.style.display === 'none' || getComputedStyle(el).display === 'none';
+      if(isHidden){
+        el.style.display = 'block';
+        btn.setAttribute('aria-expanded','true');
+        // scroll to surprise nicely if supported
+        el.scrollIntoView({behavior:'smooth',block:'center'});
+      } else {
+        el.style.display = 'none';
+        btn.setAttribute('aria-expanded','false');
+      }
+    }
+    // ensure initial state consistent for users with JS enabled
+    document.addEventListener('DOMContentLoaded', function(){
+      const el = document.getElementById('surprise');
+      if(el) el.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
